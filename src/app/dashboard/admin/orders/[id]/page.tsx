@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
+import { useOrderManage, OrderEditButton, OrderDeleteButton } from '@/components/orders/OrderManage';
 import {
     LuArrowLeft,
     LuTruck,
@@ -57,6 +58,7 @@ export default function OrderDetailsPage() {
     const [updateStatus, { isLoading: isUpdatingStatus }] = useUpdateOrderStatusMutation();
     const [updatePayment, { isLoading: isUpdatingPayment }] = useUpdatePaymentStatusMutation();
     const [addNote, { isLoading: isAddingNote }] = useAddAdminNoteMutation();
+    const manage = useOrderManage({ isAdmin: true, onDeleted: () => router.push('/dashboard/admin/orders') });
     const [updateTracking, { isLoading: isUpdatingTracking }] = useUpdateAdminOrderTrackingMutation();
     const [bookCourier] = useBookCourierPackageMutation();
     const [refreshCourier] = useRefreshCourierStatusMutation();
@@ -192,8 +194,16 @@ export default function OrderDetailsPage() {
                         <LuPrinter size={16} />
                         {isDownloadingInvoice ? 'Preparing...' : 'Invoice'}
                     </button>
+                    <OrderEditButton withLabel onClick={() => manage.openEdit(order)} />
+                    <OrderDeleteButton
+                        withLabel
+                        onClick={() => manage.openDelete(order)}
+                        disabled={!manage.canDelete(order)}
+                        title={manage.canDelete(order) ? 'Delete order' : 'Commission already paid — cancel instead'}
+                    />
                 </div>
             </div>
+            {manage.modals}
 
             {/* Animated courier tracker — same component the customer sees */}
             <OrderProgressTracker

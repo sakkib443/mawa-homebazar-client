@@ -10,10 +10,12 @@ export default function MainLayout({
     return (
         <>
             <Header />
-            <main className="pb-[58px] sm:pb-0">
+            <main>
                 {children}
             </main>
             <NewFooter />
+            {/* Keeps the footer's last line clear of the fixed mobile bottom nav. */}
+            <div aria-hidden className="h-[calc(58px+env(safe-area-inset-bottom))] sm:hidden" style={{ background: '#0A2148' }} />
             <MobileBottomNav />
         </>
     );

@@ -397,7 +397,12 @@ const CheckoutPage = () => {
                 }
 
                 const ord = result?.data?.order || result?.data;
-                toast.success('Your account has been created.', { duration: 5000 });
+                toast.success(
+                    result.data?.isNewUser
+                        ? 'Your account has been created.'
+                        : 'Order placed! You already have an account — log in to track it.',
+                    { duration: 5000 }
+                );
                 setPlacedOrder({ _id: ord?._id, orderId: ord?.orderId || ord?.orderNumber });
             }
         } catch (err: any) {

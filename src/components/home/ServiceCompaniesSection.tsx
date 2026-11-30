@@ -10,6 +10,24 @@ import { pickText } from '@/lib/i18n/text';
 
 const MAX_ITEMS = 24;
 
+/** Image with a clean icon fallback when the URL is missing or broken. */
+const ServiceThumb: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
+    const [failed, setFailed] = React.useState(false);
+    if (!src || failed) {
+        return <LuWrench size={34} className="text-amber-500 group-hover:scale-110 transition-transform duration-300" />;
+    }
+    return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+            src={src}
+            alt={alt}
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+            loading="lazy"
+            onError={() => setFailed(true)}
+        />
+    );
+};
+
 const ServiceCompaniesSection: React.FC = () => {
     const { data: siteData } = useGetSiteContentQuery(undefined);
     const { data: serviceData, isLoading } = useGetCompanyServicesQuery({ limit: MAX_ITEMS, type: 'service' });
@@ -43,10 +61,10 @@ const ServiceCompaniesSection: React.FC = () => {
                 </header>
 
                 {isLoading ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3 sm:gap-4">
                         {[...Array(4)].map((_, i) => (
-                            <div key={i} className="flex items-center gap-3 rounded-2xl bg-white/50 border border-gray-100 shadow-sm px-3.5 py-3.5 sm:px-4 sm:py-4 animate-pulse">
-                                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gray-200 flex-shrink-0" />
+                            <div key={i} className="flex items-center gap-4 rounded-2xl bg-white/50 border border-gray-100 shadow-sm px-4 py-5 sm:px-5 sm:py-6 min-h-[120px] sm:min-h-[136px] animate-pulse">
+                                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gray-200 flex-shrink-0" />
                                 <div className="flex-1 space-y-2">
                                     <div className="h-4 bg-gray-200 rounded w-3/4" />
                                     <div className="h-3 bg-gray-200 rounded w-1/2" />
@@ -61,7 +79,7 @@ const ServiceCompaniesSection: React.FC = () => {
                         </p>
                     </div>
                 ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3 sm:gap-4">
                         {services.map((service: any, i: number) => {
                             const title = (isBn && service.titleBn) ? service.titleBn : service.title;
                             const description = (isBn && service.descriptionBn) ? service.descriptionBn : (service.description || (isBn ? 'প্রফেশনাল সার্ভিস' : 'Professional Service'));
@@ -78,28 +96,18 @@ const ServiceCompaniesSection: React.FC = () => {
                                 <Wrapper
                                     key={service._id || i}
                                     {...wrapperProps}
-                                    className={`group flex items-center gap-3.5 rounded-2xl bg-white border border-gray-100 shadow-[0_2px_10px_rgba(0,0,0,0.02)] px-4 py-4 sm:px-5 sm:py-5 ${isClickable ? 'hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:border-gray-200 hover:-translate-y-1 transition-all duration-300 cursor-pointer' : ''}`}
+                                    className={`group flex items-center gap-4 rounded-2xl bg-white border border-gray-100 shadow-[0_2px_10px_rgba(0,0,0,0.02)] px-4 py-5 sm:px-5 sm:py-6 min-h-[120px] sm:min-h-[136px] ${isClickable ? 'hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:border-gray-200 hover:-translate-y-1 transition-all duration-300 cursor-pointer' : ''}`}
                                 >
-                                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[14px] bg-gradient-to-br from-amber-50 to-orange-50 flex items-center justify-center flex-shrink-0 overflow-hidden ring-1 ring-amber-100/50">
-                                        {image ? (
-                                            // eslint-disable-next-line @next/next/no-img-element
-                                            <img
-                                                src={image}
-                                                alt={title}
-                                                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                                                loading="lazy"
-                                            />
-                                        ) : (
-                                            <LuWrench size={24} className="text-amber-500 group-hover:scale-110 transition-transform duration-300" />
-                                        )}
+                                    <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 flex items-center justify-center flex-shrink-0 overflow-hidden ring-1 ring-amber-100/50 shadow-sm">
+                                        <ServiceThumb src={image} alt={title} />
                                     </div>
 
                                     <div className="min-w-0 flex-1">
-                                        <h3 className="text-[14px] sm:text-[16px] font-bold text-gray-900 leading-tight line-clamp-1 group-hover:text-[var(--color-primary)] transition-colors">
+                                        <h3 className="text-[15px] sm:text-[17px] font-bold text-gray-900 leading-tight line-clamp-1 group-hover:text-[var(--color-primary)] transition-colors">
                                             {title}
                                         </h3>
                                         {description && (
-                                            <p className="mt-1 text-[11.5px] sm:text-[13px] text-gray-500 leading-snug line-clamp-2">
+                                            <p className="mt-1.5 text-[12.5px] sm:text-[13.5px] text-gray-500 leading-snug line-clamp-2">
                                                 {description}
                                             </p>
                                         )}

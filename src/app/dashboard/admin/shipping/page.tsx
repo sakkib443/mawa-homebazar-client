@@ -681,12 +681,12 @@ export default function ShippingPage() {
             {/* Main Content Area */}
             <div className="space-y-4">
                 {/* Tab Navigation */}
-                <div className="flex items-center gap-1 bg-white p-1 rounded-md border border-gray-200 w-fit shadow-sm">
+                <div className="flex items-center gap-1 bg-white p-1 rounded-md border border-gray-200 w-fit max-w-full overflow-x-auto shadow-sm">
                     {tabs.map((tab) => (
                         <button
                             key={tab.id}
                             onClick={() => setActiveTab(tab.id as any)}
-                            className={`flex items-center gap-2 px-6 py-2 rounded-md text-sm font-semibold transition-all ${activeTab === tab.id
+                            className={`flex items-center gap-2 px-3 sm:px-6 py-2 whitespace-nowrap flex-shrink-0 rounded-md text-sm font-semibold transition-all ${activeTab === tab.id
                                 ? 'bg-[var(--color-primary)] text-white shadow-md'
                                 : 'text-gray-500 hover:bg-gray-50'
                                 }`}

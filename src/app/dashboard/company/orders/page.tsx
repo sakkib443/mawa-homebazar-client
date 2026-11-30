@@ -11,6 +11,7 @@ import { toast } from 'react-hot-toast';
 import { useAppSelector } from '@/redux';
 import { useGetCompanyOrdersQuery, useUpdateCompanyOrderStatusMutation } from '@/redux/api/companyApi';
 import { getStatusConfig, paymentMethodLabel } from '@/lib/orderStatus';
+import { useOrderManage, OrderEditButton, OrderDeleteButton } from '@/components/orders/OrderManage';
 
 const LIMIT = 10;
 
@@ -91,6 +92,7 @@ function CompanyOrdersContent() {
         { skip: !isCompany }
     );
     const [updateStatus] = useUpdateCompanyOrderStatusMutation();
+    const manage = useOrderManage({ isAdmin: false, hideTotal: true });
 
     const orders: CompanyOrder[] = data?.data?.orders || [];
     const meta = data?.data?.meta || { total: 0, totalPages: 1 };
@@ -332,6 +334,20 @@ function CompanyOrdersContent() {
                                         </select>
                                         {busy && <LuLoader size={16} className="animate-spin text-[var(--color-primary)] flex-shrink-0" />}
                                     </div>
+                                    <div className="mt-3 flex items-center justify-start gap-2">
+                                        <OrderEditButton
+                                            withLabel
+                                            onClick={() => manage.openEdit(order)}
+                                            disabled={!manage.canEdit(order)}
+                                            title={manage.canEdit(order) ? 'Edit order' : `A ${order.status} order can no longer be edited`}
+                                        />
+                                        <OrderDeleteButton
+                                            withLabel
+                                            onClick={() => manage.openDelete(order)}
+                                            disabled={!manage.canDelete(order)}
+                                            title={manage.canDelete(order) ? 'Delete order' : 'Only unpaid pending/confirmed/cancelled orders can be deleted'}
+                                        />
+                                    </div>
                                 </div>
                             </div>
                         );
@@ -372,6 +388,7 @@ function CompanyOrdersContent() {
                     The figure above is what your own lines come to.
                 </p>
             )}
+            {manage.modals}
         </div>
     );
 }

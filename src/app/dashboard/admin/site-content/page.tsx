@@ -105,7 +105,7 @@ export default function SiteContentPage() {
                 and the side-by-side EN/BN + image grids into single columns on phones. */}
             <style>{`
                 @media (max-width: 768px) {
-                    .sc-layout { flex-direction: column !important; gap: 14px !important; }
+                    .sc-layout { flex-direction: column !important; align-items: stretch !important; gap: 14px !important; }
                     .sc-sidebar {
                         width: 100% !important;
                         flex-direction: row !important;

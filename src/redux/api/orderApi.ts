@@ -121,6 +121,23 @@ export const orderApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ['Orders'],
         }),
+
+        // ===== Edit / delete (admin: all · dealer: own area · company: own products) =====
+        editManagedOrder: builder.mutation({
+            query: ({ id, ...data }) => ({
+                url: `/orders/manage/${id}`,
+                method: 'PATCH',
+                body: data,
+            }),
+            invalidatesTags: ['Orders', 'Stats'],
+        }),
+        deleteManagedOrder: builder.mutation({
+            query: (id: string) => ({
+                url: `/orders/manage/${id}`,
+                method: 'DELETE',
+            }),
+            invalidatesTags: ['Orders', 'Stats'],
+        }),
     }),
 });
 
@@ -142,4 +159,7 @@ export const {
     useLazyTrackOrderQuery,
     // Admin tracking hook
     useUpdateAdminOrderTrackingMutation,
+    // Edit / delete (admin, dealer, company)
+    useEditManagedOrderMutation,
+    useDeleteManagedOrderMutation,
 } = orderApi;

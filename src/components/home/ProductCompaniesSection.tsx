@@ -7,6 +7,30 @@ import { useLanguage } from '@/lib/i18n/LanguageProvider';
 
 const MAX_ITEMS = 24;
 
+/** Round company image with an initial-letter fallback when the URL is missing/broken. */
+const CompanyThumb: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
+    const [failed, setFailed] = React.useState(false);
+    if (!src || failed) {
+        return (
+            <div className="w-full h-full rounded-full bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center">
+                <span className="text-3xl sm:text-4xl font-extrabold text-[var(--color-primary)]">
+                    {(alt || '?').trim().charAt(0).toUpperCase()}
+                </span>
+            </div>
+        );
+    }
+    return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+            src={src}
+            alt={alt}
+            className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-300"
+            loading="lazy"
+            onError={() => setFailed(true)}
+        />
+    );
+};
+
 const ProductCompaniesSection: React.FC = () => {
     // Querying with type='product_company' to get the 11 companies
     const { data: serviceData, isLoading } = useGetCompanyServicesQuery({ limit: MAX_ITEMS, type: 'product_company' });
@@ -31,7 +55,7 @@ const ProductCompaniesSection: React.FC = () => {
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 sm:gap-6">
                         {[...Array(6)].map((_, i) => (
                             <div key={i} className="flex flex-col items-center text-center gap-3 p-4 animate-pulse">
-                                <div className="w-16 h-16 rounded-full bg-gray-100" />
+                                <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-gray-100" />
                                 <div className="h-3 bg-gray-100 rounded w-24" />
                             </div>
                         ))}
@@ -53,22 +77,12 @@ const ProductCompaniesSection: React.FC = () => {
                                 <Wrapper
                                     key={company._id || i}
                                     {...wrapperProps}
-                                    className={`group flex flex-col items-center text-center gap-3 p-4 sm:p-5 rounded-2xl bg-white border border-gray-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)] ${isClickable ? 'hover:border-[var(--color-primary)] cursor-pointer transition-all duration-300' : ''}`}
+                                    className={`group flex flex-col items-center text-center gap-3.5 px-3 py-5 sm:px-4 sm:py-6 rounded-2xl bg-white border border-gray-200 shadow-[0_2px_10px_rgba(0,0,0,0.02)] ${isClickable ? 'hover:border-[var(--color-primary)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1 cursor-pointer transition-all duration-300' : ''}`}
                                 >
-                                    <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border border-gray-100 bg-gray-50 flex items-center justify-center p-0.5 group-hover:border-[var(--color-primary)] transition-colors duration-300">
-                                        {image ? (
-                                            // eslint-disable-next-line @next/next/no-img-element
-                                            <img
-                                                src={image}
-                                                alt={title}
-                                                className="w-full h-full object-cover rounded-full"
-                                                loading="lazy"
-                                            />
-                                        ) : (
-                                            <div className="w-full h-full bg-gray-200 rounded-full"></div>
-                                        )}
+                                    <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-2 border-gray-100 bg-gray-50 flex items-center justify-center p-1 shadow-sm group-hover:border-[var(--color-primary)] transition-colors duration-300">
+                                        <CompanyThumb src={image} alt={title} />
                                     </div>
-                                    <h3 className="text-[13px] sm:text-sm font-semibold text-gray-800 leading-tight group-hover:text-[var(--color-primary)] transition-colors line-clamp-2">
+                                    <h3 className="text-[13.5px] sm:text-[15px] font-semibold text-gray-800 leading-tight group-hover:text-[var(--color-primary)] transition-colors line-clamp-2">
                                         {title}
                                     </h3>
                                 </Wrapper>

@@ -227,19 +227,19 @@ const UserLayout = ({ children }: { children: React.ReactNode }) => {
             )}
 
             {/* ── Right Column ── */}
-            <div style={{ marginLeft: '248px', flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100vh' }} className="user-main">
+            <div style={{ marginLeft: '248px', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', minHeight: '100vh' }} className="user-main">
                 {/* Top Header */}
                 <header className="user-topbar" style={{ background: '#fff', borderBottom: '1px solid #ECECEC', height: '54px', display: 'flex', alignItems: 'center', padding: '0 24px', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 50 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
                         <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#888', padding: '4px', display: 'none' }} className="mobile-hamburger">
                             <LuMenu size={20} />
                         </button>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#9aa3af' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#9aa3af', minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap' }}>
                             <Link href="/" style={{ color: '#9aa3af', textDecoration: 'none', display: 'flex' }}><LuHouse size={13} /></Link>
                             <LuChevronRight size={11} />
                             <Link href="/dashboard/user" style={{ color: '#9aa3af', textDecoration: 'none' }}>My Account</Link>
                             <LuChevronRight size={11} />
-                            <span style={{ color: '#111', fontWeight: 700 }}>{currentLabel}</span>
+                            <span style={{ color: '#111', fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis' }}>{currentLabel}</span>
                         </div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>

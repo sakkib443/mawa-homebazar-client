@@ -151,6 +151,7 @@ const OrderModal: React.FC<OrderModalProps> = ({
             note: formData.query || '',
         };
 
+        let guestIsNew = true;
         try {
             if (isAuthenticated) {
                 // Logged-in user: use normal createOrder
@@ -161,6 +162,7 @@ const OrderModal: React.FC<OrderModalProps> = ({
                     ...orderPayload,
                     password: formData.email.trim(), // email = password
                 }).unwrap();
+                guestIsNew = Boolean(result.data?.isNewUser);
 
                 // Auto-login the guest user
                 if (result.data?.accessToken && result.data?.user) {
@@ -188,7 +190,9 @@ const OrderModal: React.FC<OrderModalProps> = ({
             onSuccess?.();
 
             if (!isAuthenticated) {
-                toast.success('Order placed! Account created — your email is your login ID & password.', {
+                toast.success(guestIsNew
+                    ? 'Order placed! Account created — your email is your login ID & password.'
+                    : 'Order placed! You already have an account — log in to track it.', {
                     style: { borderRadius: '10px', background: 'var(--color-primary)', color: '#fff' },
                     duration: 6000, icon: '🎉',
                 });

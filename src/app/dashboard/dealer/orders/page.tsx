@@ -20,6 +20,7 @@ import {
 } from 'react-icons/lu';
 import { useAppSelector } from '@/redux';
 import { useGetDealerOrdersQuery, useConfirmDealerOrderMutation } from '@/redux/api/dealerApi';
+import { useOrderManage, OrderEditButton, OrderDeleteButton } from '@/components/orders/OrderManage';
 import { getStatusConfig } from '@/lib/orderStatus';
 
 const LIMIT = 10;
@@ -104,7 +105,7 @@ const CallLeg = ({
     busy: boolean; onTick: () => void;
 }) => (
     <div className={`flex flex-wrap items-center gap-2 sm:gap-3 px-3 py-2.5 rounded-xl border ${done ? 'border-emerald-200 bg-emerald-50/70' : 'border-gray-200 bg-white'}`}>
-        <label className={`flex items-center gap-2.5 min-w-0 flex-1 ${done ? 'cursor-default' : 'cursor-pointer'}`}>
+        <label className={`flex items-center gap-2.5 min-w-0 flex-1 basis-[165px] ${done ? 'cursor-default' : 'cursor-pointer'}`}>
             <input
                 type="checkbox"
                 checked={done}
@@ -179,6 +180,7 @@ function DealerOrdersContent() {
     );
 
     const [confirmOrder] = useConfirmDealerOrderMutation();
+    const manage = useOrderManage({ isAdmin: false });
 
     if (!isDealer) return <RoleGate />;
 
@@ -397,11 +399,28 @@ function DealerOrdersContent() {
                                         />
                                     )}
                                 </div>
+
+                                {/* Manage: edit / delete */}
+                                <div className="px-4 sm:px-5 py-3 flex items-center justify-start gap-2 border-t border-gray-100 bg-white">
+                                    <OrderEditButton
+                                        withLabel
+                                        onClick={() => manage.openEdit(order)}
+                                        disabled={!manage.canEdit(order)}
+                                        title={manage.canEdit(order) ? 'Edit order' : `A ${order.status} order can no longer be edited`}
+                                    />
+                                    <OrderDeleteButton
+                                        withLabel
+                                        onClick={() => manage.openDelete(order)}
+                                        disabled={!manage.canDelete(order)}
+                                        title={manage.canDelete(order) ? 'Delete order' : 'Only unpaid pending/confirmed/cancelled orders can be deleted'}
+                                    />
+                                </div>
                             </div>
                         );
                     })
                 )}
             </div>
+            {manage.modals}
 
             {/* Pagination */}
             {meta.totalPages > 1 && (

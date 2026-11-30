@@ -11,7 +11,6 @@ import {
     LuChevronRight,
     LuRefreshCw,
     LuCalendar,
-    LuEllipsisVertical,
     LuX
 } from 'react-icons/lu';
 import {
@@ -28,6 +27,7 @@ import {
     paymentMethodBadge,
 } from '@/lib/orderStatus';
 import OrderItemsPreview from '@/components/shared/OrderItemsPreview';
+import { useOrderManage, OrderEditButton, OrderDeleteButton } from '@/components/orders/OrderManage';
 
 // Payment Method Badge (shared label + colors, incl. sslcommerz)
 const PaymentMethodBadge = ({ method }: { method: string }) => {
@@ -60,6 +60,7 @@ export default function OrdersPage() {
     const { data: statsData } = useGetOrderStatsQuery({});
     const [updateStatus] = useUpdateOrderStatusMutation();
     const [updatePayment] = useUpdatePaymentStatusMutation();
+    const manage = useOrderManage({ isAdmin: true });
 
     const handleStatusChange = async (orderId: string, newStatus: string) => {
         try {
@@ -436,9 +437,12 @@ export default function OrdersPage() {
                                                 >
                                                     <LuEye size={15} />
                                                 </Link>
-                                                <button className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gray-50 text-gray-500 hover:bg-gray-100 border border-gray-100 transition-colors">
-                                                    <LuEllipsisVertical size={15} />
-                                                </button>
+                                                <OrderEditButton onClick={() => manage.openEdit(order)} />
+                                                <OrderDeleteButton
+                                                    onClick={() => manage.openDelete(order)}
+                                                    disabled={!manage.canDelete(order)}
+                                                    title={manage.canDelete(order) ? 'Delete order' : 'Commission already paid — cancel instead'}
+                                                />
                                             </div>
                                         </td>
                                     </tr>
@@ -527,6 +531,10 @@ export default function OrdersPage() {
                                         <LuEye size={14} /> View
                                     </Link>
                                 </div>
+                                <div className="flex items-center justify-end gap-2">
+                                    <OrderEditButton withLabel onClick={() => manage.openEdit(order)} />
+                                    <OrderDeleteButton withLabel onClick={() => manage.openDelete(order)} disabled={!manage.canDelete(order)} />
+                                </div>
                             </div>
                         ))
                     )}
@@ -569,6 +577,7 @@ export default function OrdersPage() {
                     </div>
                 </div>
             </div>
+            {manage.modals}
         </div>
     );
 }

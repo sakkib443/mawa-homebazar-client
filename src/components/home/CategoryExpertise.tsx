@@ -4,6 +4,24 @@ import React from 'react';
 import Link from 'next/link';
 import { useGetCategoriesQuery } from '@/redux/api/categoryApi';
 
+/** Category image with an emoji fallback when the URL is missing or broken. */
+const CategoryThumb: React.FC<{ src?: string; name: string; icon: string }> = ({ src, name, icon }) => {
+    const [failed, setFailed] = React.useState(false);
+    if (!src || failed) {
+        return <span className="text-2xl sm:text-3xl select-none">{icon}</span>;
+    }
+    return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+            src={src}
+            alt={name}
+            loading="lazy"
+            className="w-full h-full object-contain p-1"
+            onError={() => setFailed(true)}
+        />
+    );
+};
+
 interface Category {
     _id: string;
     name: string;
@@ -113,19 +131,7 @@ const CategoryExpertise: React.FC = () => {
                             className="flex flex-col items-center rounded-lg bg-white p-1.5 sm:p-2 shadow-sm ring-1 ring-gray-100"
                         >
                             <div className="w-full aspect-square rounded-md bg-white overflow-hidden flex items-center justify-center">
-                                {cat.image ? (
-                                    // eslint-disable-next-line @next/next/no-img-element
-                                    <img
-                                        src={cat.image}
-                                        alt={cat.name}
-                                        loading="lazy"
-                                        className="w-full h-full object-contain p-1"
-                                    />
-                                ) : (
-                                    <span className="text-2xl sm:text-3xl select-none">
-                                        {resolveIcon(cat.name, cat.icon)}
-                                    </span>
-                                )}
+                                <CategoryThumb src={cat.image} name={cat.name} icon={resolveIcon(cat.name, cat.icon)} />
                             </div>
                             <span className="mt-1 w-full text-[10px] sm:text-[11px] font-semibold text-gray-800 text-center leading-tight line-clamp-2">
                                 {cat.name}
