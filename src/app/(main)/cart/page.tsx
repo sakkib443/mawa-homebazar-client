@@ -16,6 +16,7 @@ import {
     loadAppliedCoupons, saveAppliedCoupons,
     couponDiscountTotal, couponHasFreeShipping,
 } from '@/lib/coupons';
+import { imgUrl } from '@/lib/img';
 
 const SELECTED_STORAGE_KEY = 'mawahomebazarbd_selected_cart';
 
@@ -382,7 +383,7 @@ const CartPage = () => {
                 {savedItems.map((item) => (
                     <div key={item.id} className="flex items-center gap-3 px-4 sm:px-5 py-4">
                         <div className="w-16 h-16 rounded border border-gray-100 bg-white p-1 flex-shrink-0">
-                            <img src={item.image} alt={item.name} className="w-full h-full object-contain" />
+                            <img src={imgUrl(item.image, 192)} alt={item.name} className="w-full h-full object-contain" />
                         </div>
                         <div className="min-w-0 flex-1">
                             <h3 className="text-sm text-gray-800 line-clamp-2 leading-snug">{item.name}</h3>
@@ -515,7 +516,7 @@ const CartPage = () => {
                                         </button>
                                         {/* Product image */}
                                         <div className="w-20 h-20 sm:w-[88px] sm:h-[88px] rounded-md border border-gray-100 bg-white p-1.5 flex-shrink-0">
-                                            <img src={item.image} alt={item.name} className="w-full h-full object-contain" />
+                                            <img src={imgUrl(item.image, 192)} alt={item.name} className="w-full h-full object-contain" />
                                         </div>
 
                                         {/* Details */}

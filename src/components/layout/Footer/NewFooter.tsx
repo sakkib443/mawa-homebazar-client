@@ -280,7 +280,7 @@ const NewFooter: React.FC = () => {
                                 <div className="rounded-lg bg-white p-2.5 shadow-sm">
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img
-                                        src="/payment-methods.png"
+                                        src="/payment-methods.webp"
                                         alt="Accepted payment methods — Visa, Mastercard, American Express, bKash, Rocket, Nagad and more via SSLCommerz"
                                         className="w-full h-auto"
                                         loading="lazy"

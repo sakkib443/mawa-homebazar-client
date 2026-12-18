@@ -10,6 +10,7 @@ import { useAppSelector } from '@/redux';
 import { useGetWholesaleCatalogueQuery } from '@/redux/api/retailerApi';
 import { useGetPublicCompaniesQuery } from '@/redux/api/companyApi';
 import { useGetCategoriesQuery } from '@/redux/api/categoryApi';
+import { imgUrl } from '@/lib/img';
 
 /* ─── Types (the wholesale projection only — see product.company.service) ─── */
 interface Tier { minQty: number; price: number }
@@ -136,7 +137,7 @@ const ProductCard = ({ product }: { product: WholesaleProduct }) => {
             <div className="relative aspect-square bg-gray-50">
                 {image ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={image} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
+                    <img src={imgUrl(image, 640)} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
                 ) : (
                     <div className="w-full h-full flex items-center justify-center text-gray-200">
                         <LuPackage size={38} />

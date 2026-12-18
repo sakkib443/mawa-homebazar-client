@@ -21,6 +21,7 @@ import {
     LuBrainCircuit, LuSettings, LuWrench, LuPenTool, LuLayers, LuBookOpen,
 } from 'react-icons/lu';
 import IconTile, { TileShell, toneByIndex, type IconTone } from './IconTile';
+import { imgUrl } from '@/lib/img';
 
 /**
  * ContentIcon — turns the admin-entered "icon" string stored on home-section
@@ -214,7 +215,7 @@ export const ContentIcon: React.FC<ContentIconProps> = ({
         return (
             <TileShell tone={resolvedTone} size={size} radius={radius} className={className} style={style}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={token} alt="" style={{ width: glyph, height: glyph, objectFit: 'contain' }} />
+                <img src={imgUrl(token, glyph * 2)} alt="" style={{ width: glyph, height: glyph, objectFit: 'contain' }} />
             </TileShell>
         );
     }

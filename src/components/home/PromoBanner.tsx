@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useGetSiteContentQuery } from '@/redux/api/siteContentApi';
+import { imgSrcSet, imgUrl } from '@/lib/img';
 
 /**
  * Mid-page promo banner — sits between "Popular Products" and "New Arrivals".
@@ -39,7 +40,9 @@ const PromoBanner: React.FC = () => {
                 >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                        src={b.imageUrl}
+                        src={imgUrl(b.imageUrl, 1920)}
+                        srcSet={imgSrcSet(b.imageUrl)}
+                        sizes="(max-width: 640px) 120vw, 100vw"
                         alt={b.title || ''}
                         draggable={false}
                         loading="lazy"

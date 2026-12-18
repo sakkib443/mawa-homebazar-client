@@ -2,9 +2,9 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
 import { useGetSiteContentQuery } from '@/redux/api/siteContentApi';
+import { imgSrcSet, imgUrl } from '@/lib/img';
 
 const SLIDE_INTERVAL = 6000; // ms per slide
 const FADE_MS = 800;         // crossfade duration
@@ -24,6 +24,19 @@ type HeroSlide = {
     scrim?: boolean;
 };
 
+/** Follows the visitor's "reduce motion" system setting. */
+const useReducedMotion = (): boolean => {
+    const [reduce, setReduce] = useState(false);
+    useEffect(() => {
+        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const sync = () => setReduce(mq.matches);
+        sync();
+        mq.addEventListener('change', sync);
+        return () => mq.removeEventListener('change', sync);
+    }, []);
+    return reduce;
+};
+
 /**
  * Hero — the homepage banner carousel.
  *
@@ -41,7 +54,7 @@ type HeroSlide = {
  */
 const HeroSection: React.FC = () => {
     const { data, isLoading } = useGetSiteContentQuery(undefined);
-    const reduce = !!useReducedMotion();
+    const reduce = useReducedMotion();
 
     // Only ever the admin's own banners — there is deliberately no stand-in image
     // to fall back on, because a placeholder banner would flash on every load
@@ -140,18 +153,21 @@ const HeroSection: React.FC = () => {
                             const dark = slide.textTone === 'dark';
 
                             return (
-                                <motion.div
+                                <div
                                     key={`${src}-${i}`}
                                     className="absolute inset-0"
-                                    initial={false}
-                                    animate={{ opacity: isActive ? 1 : 0 }}
-                                    transition={{ duration: reduce ? 0 : FADE_MS / 1000, ease: 'easeInOut' }}
-                                    style={{ zIndex: isActive ? 2 : 1 }}
+                                    style={{
+                                        zIndex: isActive ? 2 : 1,
+                                        opacity: isActive ? 1 : 0,
+                                        transition: reduce ? undefined : `opacity ${FADE_MS}ms ease-in-out`,
+                                    }}
                                     aria-hidden={!isActive}
                                 >
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img
-                                        src={src}
+                                        src={imgUrl(src, 1920)}
+                                        srcSet={imgSrcSet(src)}
+                                        sizes="(max-width: 640px) 120vw, 100vw"
                                         alt=""
                                         draggable={false}
                                         loading={i === 0 ? 'eager' : 'lazy'}
@@ -233,7 +249,7 @@ const HeroSection: React.FC = () => {
                                         tabIndex={isActive ? 0 : -1}
                                         className="absolute inset-0 z-[7]"
                                     />
-                                </motion.div>
+                                </div>
                             );
                         })}
 
@@ -272,15 +288,11 @@ const HeroSection: React.FC = () => {
                                             }`}
                                         >
                                             {isOn && (
-                                                <AnimatePresence>
-                                                    <motion.span
-                                                        key={`${active}-${cycle}-${paused}`}
-                                                        className="absolute inset-y-0 left-0 rounded-full bg-white"
-                                                        initial={{ width: '0%' }}
-                                                        animate={{ width: paused || reduce ? '100%' : ['0%', '100%'] }}
-                                                        transition={paused || reduce ? { duration: 0.3 } : { duration: SLIDE_INTERVAL / 1000, ease: 'linear' }}
-                                                    />
-                                                </AnimatePresence>
+                                                <span
+                                                    key={`${active}-${cycle}-${paused}`}
+                                                    className="absolute inset-y-0 left-0 w-full rounded-full bg-white"
+                                                    style={{ animation: paused || reduce ? 'hero-progress 0.3s ease-out' : `hero-progress ${SLIDE_INTERVAL}ms linear` }}
+                                                />
                                             )}
                                         </button>
                                     );

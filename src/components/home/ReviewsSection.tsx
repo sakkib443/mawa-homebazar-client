@@ -6,6 +6,7 @@ import { LuChevronLeft, LuChevronRight, LuQuote } from 'react-icons/lu';
 import { useGetSiteContentQuery } from '@/redux/api/siteContentApi';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { pickText } from '@/lib/i18n/text';
+import { imgUrl } from '@/lib/img';
 
 interface Review {
     name?: string;
@@ -35,7 +36,8 @@ const Avatar: React.FC<{ name: string; avatar?: string }> = ({ name, avatar }) =
         ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-                src={avatar}
+                src={imgUrl(avatar, 192)}
+                loading="lazy"
                 alt={name}
                 className="h-12 w-12 rounded-full object-cover ring-2 ring-[var(--color-primary)]/25"
             />

@@ -8,6 +8,7 @@ import {
 } from 'react-icons/lu';
 import { useGetCompanyServiceBySlugQuery } from '@/redux/api/companyServiceApi';
 import StoreListing from '@/components/shared/StoreListing';
+import { imgUrl } from '@/lib/img';
 
 const AVATAR_TONES = [
     'bg-rose-50 text-rose-600',
@@ -78,7 +79,7 @@ export default function ServiceStorefrontPage() {
                     <div className="flex items-center gap-3 sm:gap-4">
                         {service.image ? (
                             <img
-                                src={service.image}
+                                src={imgUrl(service.image, 192)}
                                 alt={service.title}
                                 className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-gray-100 bg-gray-50 flex-shrink-0"
                             />

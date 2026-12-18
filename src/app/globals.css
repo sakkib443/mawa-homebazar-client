@@ -966,3 +966,9 @@ svg.app-icon[fill="none"] {
   stroke-width: 1.75px;
   vertical-align: middle;
 }
+
+/* Hero carousel: the active dot fills while its slide is showing. */
+@keyframes hero-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}

@@ -3,21 +3,25 @@
 import React from 'react';
 import Link from 'next/link';
 import { useGetCategoriesQuery } from '@/redux/api/categoryApi';
+import { imgUrl } from '@/lib/img';
+import { useImageFallback } from '@/hooks/useImageFallback';
 
 /** Category image with an emoji fallback when the URL is missing or broken. */
 const CategoryThumb: React.FC<{ src?: string; name: string; icon: string }> = ({ src, name, icon }) => {
-    const [failed, setFailed] = React.useState(false);
+    const { ref, failed, onError } = useImageFallback(src);
     if (!src || failed) {
         return <span className="text-2xl sm:text-3xl select-none">{icon}</span>;
     }
     return (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-            src={src}
+            ref={ref}
+            src={imgUrl(src, 384)}
+            decoding="async"
             alt={name}
             loading="lazy"
             className="w-full h-full object-contain p-1"
-            onError={() => setFailed(true)}
+            onError={onError}
         />
     );
 };
