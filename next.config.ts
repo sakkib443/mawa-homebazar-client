@@ -8,6 +8,15 @@ const nextConfig: NextConfig = {
   // stuck on their fallback/loading state (Next 16.1.2 + React 19). Leave off
   // until that interaction is resolved upstream.
   reactCompiler: false,
+  // Files in /public were re-checked with the server on every visit.
+  async headers() {
+    return [
+      {
+        source: "/:path*.(jpeg|jpg|png|webp|svg)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

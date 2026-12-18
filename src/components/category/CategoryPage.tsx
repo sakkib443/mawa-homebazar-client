@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { LuChevronRight } from 'react-icons/lu';
 import { useGetCategoriesQuery } from '@/redux/api/categoryApi';
 import StoreListing from '@/components/shared/StoreListing';
+import { imgUrl } from '@/lib/img';
 
 /** Normalize a category.parent (string id | populated object | null) to an id string. */
 const parentId = (parent: any): string =>
@@ -69,7 +70,7 @@ const CategoryPage: React.FC<{ slug: string }> = ({ slug }) => {
                     {(category.icon || category.image) && (
                         <span className="shrink-0 w-11 h-11 rounded-lg bg-gray-50 border border-gray-100 flex items-center justify-center overflow-hidden text-2xl">
                             {category.image
-                                ? <img src={category.image} alt={category.name} className="w-full h-full object-cover" />
+                                ? <img src={imgUrl(category.image, 192)} alt={category.name} className="w-full h-full object-cover" />
                                 : category.icon}
                         </span>
                     )}

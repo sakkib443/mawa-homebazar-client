@@ -10,6 +10,7 @@ import {
 } from 'react-icons/lu';
 import { useGetCompanyBySlugQuery } from '@/redux/api/companyApi';
 import { useGetProductsQuery } from '@/redux/api/productApi';
+import { imgUrl } from '@/lib/img';
 
 const LIMIT = 8;
 
@@ -113,7 +114,7 @@ const ProductPost = ({
             {/* Post header — who posted it */}
             <div className="flex items-center gap-3 px-4 py-3">
                 {company.logo ? (
-                    <img src={company.logo} alt={company.name} className="w-10 h-10 rounded-full object-cover border border-gray-100 flex-shrink-0" />
+                    <img src={imgUrl(company.logo, 192)} alt={company.name} className="w-10 h-10 rounded-full object-cover border border-gray-100 flex-shrink-0" />
                 ) : (
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-extrabold flex-shrink-0 ${toneOf(company.name)}`}>
                         {company.name.trim().charAt(0).toUpperCase()}
@@ -132,7 +133,7 @@ const ProductPost = ({
             <div className="relative bg-gray-50">
                 {hero ? (
                     <img
-                        src={hero}
+                        src={imgUrl(hero, 960)}
                         alt={product.name}
                         className="w-full aspect-[4/3] sm:aspect-[16/11] object-cover"
                         loading="lazy"
@@ -167,7 +168,7 @@ const ProductPost = ({
                                 i === active ? 'border-[var(--color-primary)]' : 'border-transparent'
                             }`}
                         >
-                            <img src={url} alt="" className="w-full h-full object-cover" loading="lazy" />
+                            <img src={imgUrl(url, 192)} alt="" className="w-full h-full object-cover" loading="lazy" />
                         </button>
                     ))}
                 </div>
@@ -333,7 +334,7 @@ export default function CompanyStorefrontPage() {
             {/* ══════════ BANNER ══════════ */}
             <div className="relative h-36 sm:h-56 bg-gray-100 overflow-hidden">
                 {company.banner ? (
-                    <img src={company.banner} alt="" className="w-full h-full object-cover" />
+                    <img src={imgUrl(company.banner, 1920)} alt="" className="w-full h-full object-cover" />
                 ) : (
                     <div
                         className="w-full h-full"
@@ -352,7 +353,7 @@ export default function CompanyStorefrontPage() {
                     <div className="flex items-start gap-3 sm:gap-4">
                         {company.logo ? (
                             <img
-                                src={company.logo}
+                                src={imgUrl(company.logo, 192)}
                                 alt={company.name}
                                 className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-white shadow-md bg-gray-50 flex-shrink-0 -mt-8 sm:-mt-12"
                             />

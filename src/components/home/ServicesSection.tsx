@@ -7,6 +7,7 @@ import { useGetSiteContentQuery } from '@/redux/api/siteContentApi';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { pickText } from '@/lib/i18n/text';
 import ContentIcon from '@/components/shared/ContentIcon';
+import { imgUrl } from '@/lib/img';
 
 const MAX_ITEMS = 32;
 
@@ -60,10 +61,11 @@ const ServicesSection: React.FC = () => {
                                     {image ? (
                                         // eslint-disable-next-line @next/next/no-img-element
                                         <img
-                                            src={image}
+                                            src={imgUrl(image, 640)}
                                             alt={title || 'Service'}
                                             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                             loading="lazy"
+                                            decoding="async"
                                         />
                                     ) : (
                                         <div

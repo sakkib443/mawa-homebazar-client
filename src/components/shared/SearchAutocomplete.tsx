@@ -5,6 +5,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { LuSearch, LuMic, LuX, LuCamera } from 'react-icons/lu';
 import { useSuggestProductsQuery } from '@/redux/api/productApi';
 import ImageSearchModal from '@/components/shared/ImageSearchModal';
+import { imgUrl } from '@/lib/img';
 
 /* ───────────────────────── Web Speech API typing ─────────────────────────
    The Web Speech API is not in the standard TS DOM lib, so we declare the
@@ -326,7 +327,7 @@ const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
                                     <span className="shrink-0 w-10 h-10 rounded-md overflow-hidden bg-gray-50 border border-gray-100 flex items-center justify-center">
                                         {p.thumbnail ? (
                                             // eslint-disable-next-line @next/next/no-img-element
-                                            <img src={p.thumbnail} alt="" className="w-full h-full object-cover" />
+                                            <img src={imgUrl(p.thumbnail, 96)} alt="" className="w-full h-full object-cover" />
                                         ) : (
                                             <LuSearch size={14} className="text-gray-300" />
                                         )}

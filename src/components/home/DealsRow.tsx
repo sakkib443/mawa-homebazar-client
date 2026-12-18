@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useGetActiveOffersQuery } from '@/redux/api/offerApi';
 import SectionHeader from './SectionHeader';
+import { imgUrl } from '@/lib/img';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -34,7 +35,8 @@ const DealCard: React.FC<{ p: any }> = ({ p }) => {
                 {img ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                        src={img}
+                        src={imgUrl(img, 384)}
+                        loading="lazy"
                         alt={p.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />

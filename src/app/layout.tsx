@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ReduxProvider } from "@/redux";
-import FloatingContact from "@/components/shared/FloatingContact";
+import FloatingContact from "@/components/shared/FloatingContactLazy";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import { brandCssVariables, brandFontsHref } from "@/config/brand";
@@ -37,6 +37,8 @@ export const metadata: Metadata = {
 };
 
 import { Toaster } from 'react-hot-toast';
+
+const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL || '').match(/^https?:\/\/[^/]+/)?.[0];
 
 export default function RootLayout({
   children,
@@ -75,6 +77,8 @@ export default function RootLayout({
             src/config/brand.ts and inlined server-side, so every
             var(--color-primary) resolves on the first paint (no colour flash). */}
         <style id="brand-palette" dangerouslySetInnerHTML={{ __html: brandCssVariables() }} />
+        {/* Open the API connection early — it costs several round trips. */}
+        {API_ORIGIN && <link rel="preconnect" href={API_ORIGIN} crossOrigin="anonymous" />}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* Built from BRAND_FONT / BRAND_FONT_BANGLA in src/config/brand.ts, so

@@ -7,23 +7,27 @@ import { useGetSiteContentQuery } from '@/redux/api/siteContentApi';
 import { useGetCompanyServicesQuery } from '@/redux/api/companyServiceApi';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { pickText } from '@/lib/i18n/text';
+import { imgUrl } from '@/lib/img';
+import { useImageFallback } from '@/hooks/useImageFallback';
 
 const MAX_ITEMS = 24;
 
 /** Image with a clean icon fallback when the URL is missing or broken. */
 const ServiceThumb: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
-    const [failed, setFailed] = React.useState(false);
+    const { ref, failed, onError } = useImageFallback(src);
     if (!src || failed) {
         return <LuWrench size={34} className="text-amber-500 group-hover:scale-110 transition-transform duration-300" />;
     }
     return (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-            src={src}
+            ref={ref}
+            src={imgUrl(src, 384)}
+            decoding="async"
             alt={alt}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
             loading="lazy"
-            onError={() => setFailed(true)}
+            onError={onError}
         />
     );
 };

@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Provider } from 'react-redux';
-import { store } from './store';
+import { makeStore, store } from './store';
 import { hydrateCart } from './slices/cartSlice';
 import { hydrateWishlist } from './slices/wishlistSlice';
 import { loginSuccess, logout, sessionRestoreFinished } from './slices/authSlice';
@@ -65,5 +65,7 @@ export const ReduxProvider: React.FC<ReduxProviderProps> = ({ children }) => {
         restoreSession();
     }, []);
 
-    return <Provider store={store}>{children}</Provider>;
+    const [activeStore] = useState(() => (typeof window === 'undefined' ? makeStore() : store));
+
+    return <Provider store={activeStore}>{children}</Provider>;
 };
