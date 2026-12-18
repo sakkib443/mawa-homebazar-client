@@ -1,8 +1,6 @@
 "use client";
 
-import React, { useEffect } from 'react';
-import { useGetProductsQuery } from '@/redux/api/productApi';
-import { useGetCategoriesQuery } from '@/redux/api/categoryApi';
+import React from 'react';
 import HeroSection from './HeroSection';
 import PromoBanner from './PromoBanner';
 import CategoryExpertise from './CategoryExpertise';
@@ -20,25 +18,7 @@ import ProductCompaniesSection from './ProductCompaniesSection';
 import HowItWorksSection from './HowItWorksSection';
 import ExperienceSection from './ExperienceSection';
 
-// Kept referentially stable so RTK Query doesn't churn the cache key each render.
-const PRELOAD_QUERY = { limit: 20, page: 1, sort: '-createdAt' };
-
 const NewHomePage: React.FC = () => {
-    // These queries no longer feed an on-page product grid — they exist only to
-    // signal the preloader once the initial catalog/category data is available.
-    const { data: productsData, isLoading, isFetching } = useGetProductsQuery(PRELOAD_QUERY);
-    // Only categories the admin has toggled to show on the homepage.
-    const { data: categoriesData } = useGetCategoriesQuery({ home: true });
-
-    // Signal the preloader once both products and categories are available.
-    useEffect(() => {
-        const productsReady = !isLoading && !isFetching && !!productsData;
-        const categoriesReady = !!categoriesData;
-        if (productsReady && categoriesReady) {
-            window.dispatchEvent(new CustomEvent('mawahomebazarbd:dataReady'));
-        }
-    }, [isLoading, isFetching, productsData, categoriesData]);
-
     return (
         <div
             className="min-h-screen"

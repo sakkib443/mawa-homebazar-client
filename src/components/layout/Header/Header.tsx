@@ -18,6 +18,7 @@ import SearchAutocomplete from '@/components/shared/SearchAutocomplete';
 import LanguageToggle from '@/components/shared/LanguageToggle';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { useWishlist } from '@/hooks/useWishlist';
+import { imgUrl } from '@/lib/img';
 
 interface Category {
     _id: string;
@@ -214,7 +215,7 @@ const Header: React.FC = () => {
                                                                     : { color: '#374151' }}
                                                             >
                                                                 {cat.image
-                                                                    ? <img src={cat.image} alt={cat.name} className="w-4 h-4 rounded object-cover" loading="lazy" />
+                                                                    ? <img src={imgUrl(cat.image, 96)} alt={cat.name} className="w-4 h-4 rounded object-cover" loading="lazy" />
                                                                     : (cat.icon && <span className="text-sm leading-none">{cat.icon}</span>)}
                                                                 {cat.name}
                                                             </button>
@@ -242,7 +243,7 @@ const Header: React.FC = () => {
                                     <div className="relative hidden sm:block" ref={profileRef}>
                                         <button onClick={() => setIsProfileOpen(!isProfileOpen)} className={actionCls}>
                                             {user.avatar
-                                                ? <img src={user.avatar} alt="" className="w-[22px] h-[22px] rounded-full object-cover ring-1 ring-gray-200" />
+                                                ? <img src={imgUrl(user.avatar, 96)} alt="" className="w-[22px] h-[22px] rounded-full object-cover ring-1 ring-gray-200" />
                                                 : <LuUser size={22} strokeWidth={1.7} />
                                             }
                                             <span className="text-[10px] font-medium max-w-[72px] truncate">
@@ -393,7 +394,7 @@ const Header: React.FC = () => {
                                                     onClick={() => setIsMobileMenuOpen(false)}
                                                 >
                                                     {cat.image
-                                                        ? <img src={cat.image} alt={cat.name} className="w-4 h-4 rounded object-cover" loading="lazy" />
+                                                        ? <img src={imgUrl(cat.image, 96)} alt={cat.name} className="w-4 h-4 rounded object-cover" loading="lazy" />
                                                         : (cat.icon && <span className="text-sm">{cat.icon}</span>)}
                                                     {cat.name}
                                                 </Link>

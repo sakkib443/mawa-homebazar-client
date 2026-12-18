@@ -7,6 +7,7 @@ import { useGetSiteContentQuery } from '@/redux/api/siteContentApi';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { pickText } from '@/lib/i18n/text';
 import Logo from '@/components/shared/Logo';
+import { imgUrl } from '@/lib/img';
 
 /**
  * About — a professional two-column band: content on the left (eyebrow, title,
@@ -76,7 +77,7 @@ const AboutSection: React.FC = () => {
                         <div className="relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5 aspect-[4/3] bg-white">
                             {imageUrl ? (
                                 // eslint-disable-next-line @next/next/no-img-element
-                                <img src={imageUrl} alt={title || 'About us'} className="w-full h-full object-cover" />
+                                <img src={imgUrl(imageUrl, 1280)} loading="lazy" decoding="async" alt={title || 'About us'} className="w-full h-full object-cover" />
                             ) : (
                                 <div
                                     className="w-full h-full flex flex-col items-center justify-center gap-3 relative overflow-hidden"

@@ -16,6 +16,7 @@ import { addToCart } from '@/redux/slices/cartSlice';
 import { toggleWishlist } from '@/redux/slices/wishlistSlice';
 import { LuStar, LuX, LuCopy, LuCheck, LuSend, LuThumbsUp, LuCornerDownRight, LuHeart } from 'react-icons/lu';
 import { getDisplayPrice } from '@/utils/offerPrice';
+import { imgUrl } from '@/lib/img';
 
 interface Product {
     _id?: string;
@@ -173,7 +174,8 @@ const NewProductCard: React.FC<NewProductCardProps> = ({ product }) => {
                             />
                         </button>
                         <img
-                            src={product.image || 'https://via.placeholder.com/400x400/F1F5F9/CBD5E1?text=Product'}
+                            loading="lazy"
+                            src={imgUrl(product.image, 640) || 'https://via.placeholder.com/400x400/F1F5F9/CBD5E1?text=Product'}
                             alt={product.name}
                             className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
                             onError={(e) => {
@@ -347,7 +349,7 @@ const CommentsPopup: React.FC<{
                 <div className='shrink-0 border-b border-gray-200'>
                     <div className='w-full bg-gray-50 flex items-center justify-center' style={{ maxHeight: '280px' }}>
                         <img
-                            src={productImage}
+                            src={imgUrl(productImage, 960)}
                             alt={productName}
                             className='w-full object-contain'
                             style={{ maxHeight: '280px' }}

@@ -9,6 +9,7 @@ import {
 import { useGetPublicCompaniesQuery } from '@/redux/api/companyApi';
 import { useGetCategoriesQuery } from '@/redux/api/categoryApi';
 import { useAppSelector } from '@/redux';
+import { imgUrl } from '@/lib/img';
 
 const LIMIT = 12;
 
@@ -104,7 +105,7 @@ const CompanyCard = ({ company }: { company: PublicCompany }) => {
             <div className="flex items-start gap-3">
                 {company.logo ? (
                     <img
-                        src={company.logo}
+                        src={imgUrl(company.logo, 192)}
                         alt={company.name}
                         className="w-14 h-14 rounded-2xl object-cover border border-gray-100 flex-shrink-0 bg-gray-50"
                     />

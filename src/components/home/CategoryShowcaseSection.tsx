@@ -6,6 +6,7 @@ import { useGetSiteContentQuery } from '@/redux/api/siteContentApi';
 import { useGetCategoriesQuery } from '@/redux/api/categoryApi';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { pickText } from '@/lib/i18n/text';
+import { imgUrl } from '@/lib/img';
 
 const CategoryShowcaseSection: React.FC = () => {
     const { data: site } = useGetSiteContentQuery(undefined);
@@ -45,7 +46,7 @@ const CategoryShowcaseSection: React.FC = () => {
                             className="group inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1.5 sm:px-4 sm:py-2 text-[12px] sm:text-sm font-semibold text-gray-700 shadow-sm transition-all hover:border-[var(--color-primary-border)] hover:bg-[var(--color-primary-lightest)] hover:text-[var(--color-primary)]"
                         >
                             {c.image
-                                ? <img src={c.image} alt={c.name} className="w-5 h-5 rounded-full object-cover" loading="lazy" />
+                                ? <img src={imgUrl(c.image, 96)} alt={c.name} className="w-5 h-5 rounded-full object-cover" loading="lazy" />
                                 : (c.icon && c.icon.length <= 4 && <span className="text-base leading-none">{c.icon}</span>)}
                             <span>{c.name}</span>
                         </Link>

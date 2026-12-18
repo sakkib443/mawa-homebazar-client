@@ -5,6 +5,8 @@ export const siteContentApi = baseApi.injectEndpoints({
         // Public: get site content
         getSiteContent: builder.query({
             query: () => '/site-content',
+            // Callers pass either nothing or {} — one shared cache entry, one request.
+            serializeQueryArgs: ({ endpointName }) => endpointName,
             providesTags: ['SiteContent'],
         }),
 

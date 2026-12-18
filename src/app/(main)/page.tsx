@@ -1,6 +1,7 @@
-import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import NewHomePage from '@/components/home/NewHomePage';
+import { StoreSeed } from '@/redux/StoreSeed';
+import { getHomeSeed } from '@/lib/storefrontData';
 
 export const metadata: Metadata = {
   title: "Your trusted online marketplace",
@@ -8,10 +9,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default function Home() {
+export default async function Home() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+    <StoreSeed entries={await getHomeSeed()}>
       <NewHomePage />
-    </Suspense>
+    </StoreSeed>
   );
 }

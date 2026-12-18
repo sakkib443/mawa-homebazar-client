@@ -4,12 +4,14 @@ import React from 'react';
 import Link from 'next/link';
 import { useGetCompanyServicesQuery } from '@/redux/api/companyServiceApi';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
+import { imgUrl } from '@/lib/img';
+import { useImageFallback } from '@/hooks/useImageFallback';
 
 const MAX_ITEMS = 24;
 
 /** Round company image with an initial-letter fallback when the URL is missing/broken. */
 const CompanyThumb: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
-    const [failed, setFailed] = React.useState(false);
+    const { ref, failed, onError } = useImageFallback(src);
     if (!src || failed) {
         return (
             <div className="w-full h-full rounded-full bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center">
@@ -22,11 +24,13 @@ const CompanyThumb: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
     return (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-            src={src}
+            ref={ref}
+            src={imgUrl(src, 384)}
+            decoding="async"
             alt={alt}
             className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-300"
             loading="lazy"
-            onError={() => setFailed(true)}
+            onError={onError}
         />
     );
 };

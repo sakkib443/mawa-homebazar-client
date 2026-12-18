@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { LuPackage } from 'react-icons/lu';
+import { imgUrl } from '@/lib/img';
 
 export interface PreviewItem {
     thumbnail?: string;
@@ -43,7 +44,8 @@ const OrderItemsPreview: React.FC<Props> = ({
         item?.thumbnail ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-                src={item.thumbnail}
+                src={imgUrl(item.thumbnail, 192)}
+                loading="lazy"
                 alt={item?.name || 'product'}
                 title={item?.name || ''}
                 className="rounded-lg object-cover ring-2 ring-white bg-gray-50"

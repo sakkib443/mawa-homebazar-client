@@ -7,6 +7,7 @@ import { LuFlame, LuShoppingCart, LuCheck } from 'react-icons/lu';
 import { useAppDispatch, useAppSelector } from '@/redux';
 import { addToCart } from '@/redux/slices/cartSlice';
 import { getDisplayPrice } from '@/utils/offerPrice';
+import { imgUrl } from '@/lib/img';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -97,7 +98,8 @@ const TopSellingCard: React.FC<TopSellingCardProps> = ({ product }) => {
                     className="relative shrink-0 self-stretch w-[130px] sm:w-[200px] lg:w-[240px] bg-slate-50/60 overflow-hidden"
                 >
                     <img
-                        src={image || 'https://via.placeholder.com/400x400/F1F5F9/CBD5E1?text=Product'}
+                        loading="lazy"
+                        src={imgUrl(image, 640) || 'https://via.placeholder.com/400x400/F1F5F9/CBD5E1?text=Product'}
                         alt={product.name}
                         className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         onError={(e) => {

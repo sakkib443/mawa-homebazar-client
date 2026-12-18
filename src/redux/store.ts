@@ -22,7 +22,9 @@ const rootReducer = combineReducers({
     savedForLater: savedForLaterReducer,
 });
 
-export const store = configureStore({
+// A fresh store per server render (so nothing leaks between pages); the browser
+// uses the single `store` below.
+export const makeStore = () => configureStore({
     reducer: rootReducer,
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware({
@@ -38,6 +40,8 @@ export const store = configureStore({
     enhancers: (getDefaultEnhancers) => getDefaultEnhancers({ autoBatch: { type: 'tick' } }),
     devTools: process.env.NODE_ENV !== 'production',
 });
+
+export const store = makeStore();
 
 
 // Infer types from store

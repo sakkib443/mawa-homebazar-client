@@ -20,6 +20,7 @@ import {
     loadAppliedCoupons, clearAppliedCoupons,
     couponDiscountTotal, couponHasFreeShipping,
 } from '@/lib/coupons';
+import { imgUrl } from '@/lib/img';
 
 /**
  * Branding only. WHICH methods appear and HOW each one takes money is decided
@@ -605,7 +606,7 @@ const CheckoutPage = () => {
                                         <div key={item.id} className="flex gap-3.5 px-5 py-4">
                                             <div className="w-16 h-16 bg-gray-50 rounded border border-gray-100 p-1 flex-shrink-0">
                                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                <img src={item.image} alt={item.name} className="w-full h-full object-contain" />
+                                                <img src={imgUrl(item.image, 192)} alt={item.name} className="w-full h-full object-contain" />
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <h4 className="text-sm text-gray-800 line-clamp-2 leading-snug">{item.name}</h4>
