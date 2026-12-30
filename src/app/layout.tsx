@@ -16,9 +16,9 @@ export const metadata: Metadata = {
   keywords: ["mawa homebazar bd", "mawahomebazarbd", "online shopping", "ecommerce", "bangladesh", "marketplace", "best deals", "products"],
   applicationName: "Mawa Homebazar BD",
   alternates: { canonical: "/" },
-  // The browser-tab icon and iOS home-screen icon come from the Safwan logo
-  // via the Next.js file convention — `src/app/icon.jpeg` and
-  // `src/app/apple-icon.jpeg`. Next.js serves them with content-hashed URLs,
+  // The browser-tab icon and iOS home-screen icon come from the Mawa logo
+  // via the Next.js file convention — `src/app/icon.png`,
+  // `apple-icon.png` and `favicon.ico`. Next.js serves them with content-hashed URLs,
   // which sidesteps the aggressive favicon caching that made the metadata-URL
   // approach unreliable. No `icons` field is needed here as a result.
   openGraph: {

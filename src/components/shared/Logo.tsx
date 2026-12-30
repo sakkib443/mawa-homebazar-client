@@ -3,12 +3,12 @@ import React from 'react';
 /**
  * Safwan · Mawa Homebazar BD brand logo.
  *
- * The artwork ships on a deep maroon background (a JPEG — so it can't be
- * genuinely transparent). To make it read nicely against any surface we sit
- * it inside a soft cream rounded chip; the chip matches the warm page and
- * gives the logo its own island of light on the navy header.
+ * The round emblem ships with a transparent surround (WebP), so it sits flush
+ * on any surface — the maroon header, the navy footer or a white page — with
+ * no chip or box around it. The original artwork is kept alongside it as
+ * `public/logo/mawa-logo.jpeg`.
  *
- *  • default        — logo in a cream rounded chip; works on any bg.
+ *  • default        — the emblem on its own; works on any bg.
  *  • `light`        — same, kept for API compatibility with old call sites.
  *  • `boxed`        — same, kept for API compatibility.
  *  • `iconOnly`     — logo image with no chip and no padding.
@@ -29,7 +29,7 @@ interface LogoProps {
     imgClassName?: string;
 }
 
-const LOGO_SRC = '/logo/mawa-logo-240.webp';
+const LOGO_SRC = '/logo/mawa-homebazar-logo.webp';
 const ALT = 'Safwan · Mawa Homebazar BD';
 
 const Logo: React.FC<LogoProps> = ({
@@ -66,9 +66,6 @@ const Logo: React.FC<LogoProps> = ({
         );
     }
 
-    // Both the header (white) and the footer (cream) are light surfaces now,
-    // so the logo's own maroon JPEG background reads as the emblem itself with
-    // no chip needed — just the artwork sitting flush.
     return (
         <span
             className={className}
