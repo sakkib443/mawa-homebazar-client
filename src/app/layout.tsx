@@ -5,9 +5,10 @@ import FloatingContact from "@/components/shared/FloatingContactLazy";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import { brandCssVariables, brandFontsHref } from "@/config/brand";
+import { SITE_URL } from "@/config/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.mawahomebazarbd.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Mawa HomeBazar | Online Shopping & Fast Home Delivery",
     template: "%s | Mawa HomeBazar",
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
   description: "Mawa HomeBazar-এ অর্ডার করুন ৩০+ ক্যাটাগরির প্রোডাক্ট ও সার্ভিস। ৫০+ কোম্পানির সার্ভিস ও ১০০+ কোম্পানির প্রোডাক্ট কিনলেই পাচ্ছেন দ্রুত হোম ডেলিভারি!",
   keywords: ["mawa homebazar bd", "mawahomebazarbd", "online shopping", "ecommerce", "bangladesh", "marketplace", "best deals", "products"],
   applicationName: "Mawa Homebazar BD",
-  alternates: { canonical: "/" },
+  // "./" = each page's own address, so inner pages don't claim to be the homepage.
+  alternates: { canonical: "./" },
   // The browser-tab icon and iOS home-screen icon come from the Mawa logo
   // via the Next.js file convention — `src/app/icon.png`,
   // `apple-icon.png` and `favicon.ico`. Next.js serves them with content-hashed URLs,

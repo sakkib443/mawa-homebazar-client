@@ -296,7 +296,7 @@ export default function AdminPartnersPage() {
     const [rejecting, setRejecting] = useState<Row | null>(null);
     const [reason, setReason] = useState('');
     /** Which partner type the "create directly" modal is open for, if any. */
-    const [creating, setCreating] = useState<'dealers' | 'companies' | null>(null);
+    const [creating, setCreating] = useState<Kind | null>(null);
 
     const listArgs = { status, page, limit: LIMIT };
     const dealers = useGetDealersQuery(listArgs, { skip: !isAdmin || tab !== 'dealers' });
@@ -581,15 +581,13 @@ export default function AdminPartnersPage() {
                     </p>
                 </div>
                 <div className="flex items-center gap-2 self-start sm:self-auto">
-                    {(tab === 'dealers' || tab === 'companies') && (
-                        <button
-                            onClick={() => setCreating(tab)}
-                            className="min-h-[44px] px-4 bg-[var(--color-primary)] text-white rounded-xl text-sm font-bold hover:bg-[var(--color-primary-dark)] flex items-center gap-2 transition-all"
-                        >
-                            <LuPlus size={16} />
-                            Add {tab === 'dealers' ? 'Dealer' : 'Company'}
-                        </button>
-                    )}
+                    <button
+                        onClick={() => setCreating(tab)}
+                        className="min-h-[44px] px-4 whitespace-nowrap bg-[var(--color-primary)] text-white rounded-xl text-sm font-bold hover:bg-[var(--color-primary-dark)] flex items-center gap-2 transition-all"
+                    >
+                        <LuPlus size={16} />
+                        Add {tab === 'dealers' ? 'Dealer' : tab === 'companies' ? 'Company' : 'Retailer'}
+                    </button>
                     <button
                         onClick={() => active.refetch()}
                         className="min-h-[44px] px-4 bg-white border border-gray-200 rounded-xl text-sm font-semibold hover:bg-gray-50 flex items-center gap-2 transition-all"
@@ -898,7 +896,7 @@ export default function AdminPartnersPage() {
                 </div>
             )}
 
-            {/* Create-directly modal (dealers / companies) */}
+            {/* Create-directly modal (dealers / companies / retailers) */}
             {creating && (
                 <CreatePartnerModal
                     kind={creating}

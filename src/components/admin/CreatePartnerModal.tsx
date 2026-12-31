@@ -3,8 +3,8 @@
 /**
  * Admin-side "create a partner" modal.
  *
- * Unlike the apply → approve inbox, this lets the owner spin up a Company or
- * Dealer directly. Because a partner is a login account plus a business profile,
+ * Unlike the apply → approve inbox, this lets the owner spin up a Company,
+ * Dealer or Retailer directly. Because a partner is a login account plus a business profile,
  * the form collects both: the owner's credentials (which become their sign-in)
  * and the business details. The server creates the account, marks the profile
  * approved, and — for dealers — enforces the one-per-upazila rule.
@@ -15,9 +15,27 @@ import { toast } from 'react-hot-toast';
 import { LuX, LuLoaderCircle, LuUserPlus, LuStore, LuBuilding2 } from 'react-icons/lu';
 import { useAdminCreateCompanyMutation } from '@/redux/api/companyApi';
 import { useAdminCreateDealerMutation } from '@/redux/api/dealerApi';
+import { useAdminCreateRetailerMutation } from '@/redux/api/retailerApi';
 import AreaSelect, { AreaValue } from '@/components/shared/AreaSelect';
 
-type Kind = 'dealers' | 'companies';
+type Kind = 'dealers' | 'companies' | 'retailers';
+
+const NOUN: Record<Kind, string> = { dealers: 'Dealer', companies: 'Company', retailers: 'Retailer' };
+const NAME_HINT: Record<Kind, string> = {
+    dealers: 'e.g. Karim Distribution',
+    companies: 'e.g. ACME Traders',
+    retailers: 'e.g. Bismillah Store',
+};
+
+const SHOP_TYPES = [
+    { value: 'grocery', label: 'Grocery Store' },
+    { value: 'pharmacy', label: 'Pharmacy' },
+    { value: 'electronics', label: 'Electronics' },
+    { value: 'cosmetics', label: 'Cosmetics' },
+    { value: 'stationery', label: 'Stationery' },
+    { value: 'hardware', label: 'Hardware' },
+    { value: 'other', label: 'Other' },
+];
 
 const inputCls =
     'w-full text-sm px-3 py-2.5 rounded-lg border border-gray-200 bg-white outline-none ' +
@@ -57,18 +75,22 @@ export default function CreatePartnerModal({
     onCreated: () => void;
 }) {
     const isDealer = kind === 'dealers';
-    const noun = isDealer ? 'Dealer' : 'Company';
+    const isRetailer = kind === 'retailers';
+    const noun = NOUN[kind];
+    const nameLabel = isRetailer ? 'Shop' : noun;
 
     const [form, setForm] = useState({
         ownerFirstName: '', ownerLastName: '', ownerEmail: '', ownerPhone: '', ownerPassword: '',
         name: '', phone: '', address: '', whatsapp: '', commissionRate: '',
+        shopType: 'grocery', creditLimit: '',
     });
     const [area, setArea] = useState<AreaValue>({});
     const [level, setLevel] = useState<'upazila' | 'district'>('upazila');
 
     const [createCompany, { isLoading: creatingCompany }] = useAdminCreateCompanyMutation();
     const [createDealer, { isLoading: creatingDealer }] = useAdminCreateDealerMutation();
-    const submitting = creatingCompany || creatingDealer;
+    const [createRetailer, { isLoading: creatingRetailer }] = useAdminCreateRetailerMutation();
+    const submitting = creatingCompany || creatingDealer || creatingRetailer;
 
     const set = (k: keyof typeof form, v: string) => setForm((prev) => ({ ...prev, [k]: v }));
 
@@ -83,7 +105,7 @@ export default function CreatePartnerModal({
             return;
         }
         if (!form.name.trim() || !form.phone.trim() || !form.address.trim()) {
-            toast.error(`${noun} name, phone and address are required`);
+            toast.error(`${nameLabel} name, phone and address are required`);
             return;
         }
         if (isDealer) {
@@ -95,6 +117,16 @@ export default function CreatePartnerModal({
                 toast.error("Select the dealer's upazila");
                 return;
             }
+        }
+        if (isRetailer && !area.upazila) {
+            toast.error("Select the shop's upazila");
+            return;
+        }
+        const creditStr = form.creditLimit.trim();
+        const credit = creditStr === '' ? undefined : Number(creditStr);
+        if (credit !== undefined && (!Number.isFinite(credit) || credit < 0)) {
+            toast.error('Credit limit must be 0 or more');
+            return;
         }
         const rateStr = form.commissionRate.trim();
         const rate = rateStr === '' ? undefined : Number(rateStr);
@@ -109,7 +141,8 @@ export default function CreatePartnerModal({
             ownerEmail: form.ownerEmail.trim(),
             ownerPhone: form.ownerPhone.trim(),
             ownerPassword: form.ownerPassword,
-            name: form.name.trim(),
+            // A retailer is stored by shop name, the other two by business name.
+            ...(isRetailer ? { shopName: form.name.trim() } : { name: form.name.trim() }),
             phone: form.phone.trim(),
             address: form.address.trim(),
             ...(form.whatsapp.trim() ? { whatsapp: form.whatsapp.trim() } : {}),
@@ -122,6 +155,13 @@ export default function CreatePartnerModal({
                     ...body,
                     level,
                     ...(level === 'district' ? { district: area.district } : { upazila: area.upazila }),
+                }).unwrap();
+            } else if (isRetailer) {
+                await createRetailer({
+                    ...body,
+                    shopType: form.shopType,
+                    upazila: area.upazila,
+                    ...(credit !== undefined ? { creditLimit: credit } : {}),
                 }).unwrap();
             } else {
                 await createCompany(body).unwrap();
@@ -152,7 +192,7 @@ export default function CreatePartnerModal({
                 <div className="sticky top-0 bg-white border-b border-gray-100 px-5 sm:px-6 py-4 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
                         <span className="w-9 h-9 rounded-xl bg-[var(--color-primary)]/10 flex items-center justify-center text-[var(--color-primary)]">
-                            {isDealer ? <LuStore size={18} /> : <LuBuilding2 size={18} />}
+                            {kind === 'companies' ? <LuBuilding2 size={18} /> : <LuStore size={18} />}
                         </span>
                         <div>
                             <h2 className="text-base font-bold text-gray-900 leading-tight">Add {noun}</h2>
@@ -198,10 +238,10 @@ export default function CreatePartnerModal({
                     {/* Business details */}
                     <div className="space-y-3 pt-1">
                         <p className="flex items-center gap-1.5 text-[11px] font-bold text-gray-400 uppercase tracking-wide">
-                            {isDealer ? <LuStore size={13} /> : <LuBuilding2 size={13} />} {noun} details
+                            {kind === 'companies' ? <LuBuilding2 size={13} /> : <LuStore size={13} />} {noun} details
                         </p>
-                        <Field label={`${noun} name`} required>
-                            <input {...ignoreAutofill} className={inputCls} value={form.name} onChange={(e) => set('name', e.target.value)} placeholder={isDealer ? 'e.g. Karim Distribution' : 'e.g. ACME Traders'} />
+                        <Field label={`${nameLabel} name`} required>
+                            <input {...ignoreAutofill} className={inputCls} value={form.name} onChange={(e) => set('name', e.target.value)} placeholder={NAME_HINT[kind]} />
                         </Field>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <Field label="Business phone" required>
@@ -250,7 +290,35 @@ export default function CreatePartnerModal({
                             </div>
                         )}
 
-                        <Field label="Commission %">
+                        {isRetailer && (
+                            <>
+                                <AreaSelect
+                                    label="Shop area (division → district → upazila)"
+                                    required
+                                    value={area}
+                                    onChange={setArea}
+                                />
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <Field label="Shop type">
+                                        <select className={inputCls} value={form.shopType} onChange={(e) => set('shopType', e.target.value)}>
+                                            {SHOP_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+                                        </select>
+                                    </Field>
+                                    <Field label="Credit limit (৳)">
+                                        <input
+                                            type="number" min={0}
+                                            {...ignoreAutofill}
+                                            className={inputCls}
+                                            value={form.creditLimit}
+                                            onChange={(e) => set('creditLimit', e.target.value)}
+                                            placeholder="0 = cash only"
+                                        />
+                                    </Field>
+                                </div>
+                            </>
+                        )}
+
+                        {!isRetailer && <Field label="Commission %">
                             <input
                                 type="number" min={0} max={100} step={0.5}
                                 {...ignoreAutofill}
@@ -259,7 +327,7 @@ export default function CreatePartnerModal({
                                 onChange={(e) => set('commissionRate', e.target.value)}
                                 placeholder="0"
                             />
-                        </Field>
+                        </Field>}
                     </div>
 
                     {/* Actions */}

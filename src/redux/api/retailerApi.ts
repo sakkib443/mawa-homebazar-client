@@ -40,6 +40,11 @@ export const retailerApi = baseApi.injectEndpoints({
             providesTags: ['Retailers'],
         }),
         // Admin
+        // Creates the owner's login account + an approved shop — POST /api/retailers
+        adminCreateRetailer: builder.mutation({
+            query: (data: Record<string, unknown>) => ({ url: '/retailers', method: 'POST', body: data }),
+            invalidatesTags: ['Retailers', 'Partners'],
+        }),
         getRetailers: builder.query({
             query: (params: { status?: string; page?: number; limit?: number } | void) => ({
                 url: '/retailers',
@@ -82,6 +87,7 @@ export const {
     useGetWholesaleCatalogueQuery,
     useGetRetailersByUpazilaQuery,
     useGetRetailersQuery,
+    useAdminCreateRetailerMutation,
     useGetRetailerByIdQuery,
     useApproveRetailerMutation,
     useRejectRetailerMutation,
